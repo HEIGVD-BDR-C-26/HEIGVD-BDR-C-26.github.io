@@ -26,3 +26,19 @@ PDF sur la page [Matériel de cours](../materiel/index.qmd), par exemple « PDF 
 | 127 | Ajout | Exemple de contrainte : 40 heures par semaine au maximum. |
 | 128 à 133 | Clarification | Syntaxe `EXECUTE FUNCTION` ; exemple complet du journal (fonction, déclencheur et test) sur une slide ; `OLD` et `NEW` sur l'exemple de Kurt Goedel. |
 | 134 à 136 | Ajout | Déclencheur qui vérifie la contrainte des 40 heures ; rôle de la valeur de retour d'une fonction trigger. |
+
+## Chapitre 6 - SQL avancé (partie 4)
+
+### v1.1 (23.11)
+
+| Slide | Type | Changement |
+|---:|:---|:---|
+| 8 | Ajout | Les commandes d'un `WITH` voient toutes le même état de la base : les modifications ne sont visibles que par `RETURNING`. |
+| 15 | Clarification | Tableau des itérations de la requête récursive. |
+| 28 | Clarification | Cycle dans la hiérarchie : lignes produites à chaque itération avec `UNION ALL` et avec `UNION`. |
+| 33 à 45 | Clarification | Fonctions de fenêtrage : la syntaxe suit la définition ; la comparaison avec les fonctions d'agrégation vient après les exemples. |
+| 40 | Correction | Le cadre de fenêtre concerne certaines fonctions seulement (notamment les fonctions d'agrégation). |
+| 43 | Ajout | Nouvelle slide : fonctions de fenêtrage `lag` et `lead`. |
+| 45 | Ajout | Nouvelle slide : résultats comparés d'une fonction d'agrégation avec `OVER` et avec `GROUP BY`. |
+| 51 | Ajout | Nouvelle slide : `CASE` dans une fonction d'agrégation, et `FILTER`. |
+| 56 à 57 | Correction | Retour du quiz et de l'exercice final, avec un indice vers `CASE` dans un agrégat. |
