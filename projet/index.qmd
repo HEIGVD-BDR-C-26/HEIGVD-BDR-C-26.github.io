@@ -133,11 +133,11 @@ Fichier source : [schema-conceptuel.uxf](images/schema-conceptuel.uxf)
 
 ## Phase IV : esquisses, requêtes, vues et triggers
 
-Rendu : **Me 16.12, 23h59**
+Date de fin conseillée : **Me 16.12, 23h59**
 
 La phase IV couvre : les esquisses des pages principales, l'écriture de requêtes, la création de vues et de triggers, et l'insertion des données initiales.
 
-### Ce que vous devez rendre
+### Ce que vous devez réaliser
 
 - Esquisses des pages principales.
 - Requêtes liées aux fonctionnalités prévues.
