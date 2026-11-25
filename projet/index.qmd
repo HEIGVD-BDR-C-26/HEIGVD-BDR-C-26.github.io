@@ -18,7 +18,7 @@ chaque phase y sont ajoutées au lancement de la phase.
 | I | Cahier des charges | Description de la problématique et analyse des besoins en données et des besoins fonctionnels | **Me 07.10, 23h59** |
 | II | Modélisation conceptuelle | Schéma conceptuel au format UML | **Ma 27.10, 23h59** |
 | III | Modélisation relationnelle | Schéma relationnel ; script de création des tables | **Di 22.11, 23h59** |
-| IV | Interface, requêtes, vues et triggers | Esquisses des pages principales (PDF) ; script d'insertion des données ; script des vues et des triggers ; requêtes liées aux fonctionnalités prévues | **Me 16.12, 23h59** |
+| IV | Interface, requêtes, vues et triggers | Esquisses des pages principales ; script d'insertion des données ; script des vues et des triggers ; requêtes liées aux fonctionnalités prévues | **Me 16.12, 23h59** |
 | V | Application | Application web qui permet de consulter et de modifier la base, connectée à la base par une API | avec le rendu final |
 | | Rendu final | Voir [Livrables finaux](#livrables-finaux) | **Di 17.01, 23h59** |
 | | Présentations | Slides dans le dépôt avant **Lu 18.01, 8h30** | Lu 18.01 et Me 20.01 |
@@ -51,34 +51,13 @@ Exemples d'anciens projets :
 - [Gestion d'un campus]({{< var files-url >}}/projet/cdc-exemple-2.pdf) (2 pages)
 - [Cabinet de médecine douce]({{< var files-url >}}/projet/cdc-exemple-3.pdf) (2 pages)
 
-## Phase II : schéma conceptuel
-
-Rendu : **Ma 27.10, 23h59**
-
-Le schéma conceptuel traduit les besoins en données de votre cahier des
-charges en un diagramme UML, avec la notation vue au cours (chapitre 2).
-Outil de dessin : UMLet ou StarUML, comme au labo 1.
-
-Dans votre dépôt, créez le fichier `docs/phase2-schema-conceptuel.md` à partir
-du modèle ci-dessous, placez le diagramme (image et fichier source) dans
-`docs/images/`, et ajoutez un lien vers ce fichier dans le `README.md`.
-
-``` markdown
-# Phase II : schéma conceptuel
-
-![Schéma conceptuel](images/schema-conceptuel.png)
-
-Fichier source : [schema-conceptuel.uxf](images/schema-conceptuel.uxf)
-
-## Contraintes d'intégrité
-
-<!-- Les contraintes que le schéma ne peut pas montrer. -->
-```
-
-## Choisir un sujet
+### Choisir un sujet
 
 Voici quelques exemples de projet pour vous inspirer. Le plus important est de
 proposer un sujet qui vous passionne.
+
+<details>
+<summary>Afficher la liste</summary>
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -110,9 +89,14 @@ proposer un sujet qui vous passionne.
 :::
 ::::
 
+</details>
+
 ### Sujets de l'année passée
 
 Quelques projets réalisés en 2025-2026 :
+
+<details>
+<summary>Afficher la liste</summary>
 
 - Système de gestion de tutorat
 - Messagerie avec groupes et canaux
@@ -120,6 +104,112 @@ Quelques projets réalisés en 2025-2026 :
 - Générateur de builds aléatoires pour un jeu vidéo (façon Ultimate Bravery)
 - Frigo intelligent : stocks, dates de péremption, listes de courses et recettes
 - Plateforme d'écoute de musique avec historique d'écoute
+
+</details>
+
+## Phase II : schéma conceptuel
+
+Rendu : **Ma 27.10, 23h59**
+
+Le schéma conceptuel traduit les besoins en données de votre cahier des
+charges en un diagramme UML, avec la notation vue au cours (chapitre 2).
+Outil de dessin : UMLet ou StarUML, comme au labo 1.
+
+Dans votre dépôt, créez le fichier `docs/phase2-schema-conceptuel.md` à partir
+du modèle ci-dessous, placez le diagramme (image et fichier source) dans
+`docs/images/`, et ajoutez un lien vers ce fichier dans le `README.md`.
+
+``` markdown
+# Phase II : schéma conceptuel
+
+![Schéma conceptuel](images/schema-conceptuel.png)
+
+Fichier source : [schema-conceptuel.uxf](images/schema-conceptuel.uxf)
+
+## Contraintes d'intégrité
+
+<!-- Les contraintes que le schéma ne peut pas montrer. -->
+```
+
+## Phase IV : esquisses, requêtes, vues et triggers
+
+Rendu : **Me 16.12, 23h59**
+
+La phase IV couvre : les esquisses des pages principales, l'écriture de requêtes, la création de vues et de triggers, et l'insertion des données initiales.
+
+### Ce que vous devez rendre
+
+- Esquisses des pages principales.
+- Requêtes liées aux fonctionnalités prévues.
+- Vues et triggers, avec les requêtes permettant de les tester.
+- Script d'insertion initiale des données.
+
+### Données initiales
+
+Le script d'insertion doit peupler la base de données avec un exemple de contenu, pour pouvoir démontrer et tester les fonctionnalités de l'application.
+
+### Fonctionnalités à couvrir
+
+Les esquisses et les requêtes doivent couvrir un sous-ensemble représentatif des fonctionnalités prévues pour l'application.
+
+Elles doivent néanmoins comprendre les différents types de requêtes suivants : SELECT simple et avancé, UPDATE, INSERT, DELETE, exécution d'un trigger ou d'une procédure/fonction stockée.
+
+### Tester votre travail
+
+Exécutez vous-même chaque requête, vue et trigger sur votre base de données pour vérifier qu'ils fonctionnent comme prévu, avant de les rendre.
+
+Pour chaque trigger, fournissez les requêtes nécessaires pour le déclencher ainsi qu'une requête permettant de vérifier son effet (par exemple : une requête qui provoque son exécution, suivie d'une requête de vérification du résultat).
+
+### Paramétrer une requête dans DataGrip
+
+Plutôt que d'écrire une valeur en dur dans une requête (ex. `WHERE c.email = 'vous@example.com'`), utilisez un paramètre nommé avec la syntaxe `:nom_parametre` (ex. `WHERE c.email = :email`). DataGrip affiche alors un champ au-dessus de l'éditeur pour saisir la valeur avant d'exécuter la requête, ce qui permet de la tester facilement avec plusieurs valeurs sans modifier le SQL.
+
+### Esquisses (wireframes)
+
+Une esquisse (ou **wireframe**) est un croquis basse fidélité d'une page, montrant quelles informations et actions y figurent sans se soucier du design final. Elle permet de décider rapidement du contenu de chaque page et de détecter tôt les besoins oubliés, avant d'investir dans le développement.
+
+Les esquisses peuvent être dessinées à la main, faites avec un logiciel, ou générées par l'IA (en demandant uniquement un **wireframe** basse fidélité, pour rester concentré sur les besoins principaux plutôt que les détails visuels).
+
+Chaque esquisse doit être accompagnée d'une courte explication des requêtes et fonctionnalités associées.
+
+Exemples pour une application de location de films construite sur la base de données Pagila :
+
+**Connexion** :
+
+![](images/phase4-connexion.png){fig-alt="Connexion"}
+
+Fonctionnalité : recherche du client par email (SELECT simple) pour récupérer son profil.
+
+**Magasins** :
+
+![](images/phase4-magasins.png){fig-alt="Magasins"}
+
+Fonctionnalité : liste de tous les magasins avec leur adresse (SELECT simple), chacun avec un lien vers son catalogue.
+
+**Catalogue d'un magasin** :
+
+![](images/phase4-catalogue.png){fig-alt="Catalogue d'un magasin"}
+
+Fonctionnalités : liste paginée des films du magasin avec leur disponibilité (SELECT avancé avec jointures et agrégation) ; filtres "indisponibles uniquement" et "mes locations uniquement" ; action "louer" (INSERT d'une location, déclenchant un trigger qui met à jour la disponibilité) ; action "retourner" (UPDATE de la location).
+
+**Fiche film** :
+
+![](images/phase4-fiche-film.png){fig-alt="Fiche film"}
+
+Fonctionnalité : détail d'un film avec ses acteurs et catégories (SELECT avancé avec jointures).
+
+**Profil** :
+
+![](images/phase4-profil.png){fig-alt="Profil"}
+
+Fonctionnalité : affichage des informations du client connecté.
+
+### En prévision de la phase V
+
+La phase IV prépare directement la phase V (réalisation de l'application). Deux règles à anticiper :
+
+- IA autorisée **uniquement** pour l'interface/l'architecture web (technologies libres, accès gratuit à GitHub Copilot en tant qu'étudiant).
+- IA interdite pour tout ce qui touche la base de données (requêtes SQL, connexion, triggers, vues) - cette partie doit être écrite et comprise par vous, et vous serez questionnés sur elle (phases I à IV, connexion, construction/envoi des requêtes, parcours des résultats, gestion des erreurs et des transactions).
 
 ## Livrables finaux
 
