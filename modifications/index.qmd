@@ -29,6 +29,14 @@ PDF sur la page [Matériel de cours](../materiel/index.qmd), par exemple « PDF 
 
 ## Chapitre 6 - SQL avancé (partie 4)
 
+### v1.2 (02.12)
+
+| Slide | Type | Changement |
+|---:|:---|:---|
+| 19 | Clarification | Avec `UNION`, les doublons sont éliminés à chaque itération, pas à la fin. |
+| 51 | Clarification | `CASE` dans un agrégat : la requête n'utilise plus que `CASE`, explications simplifiées. |
+| 52 | Ajout | Nouvelle slide : `FILTER`, comparé à `CASE`. Les slides suivantes sont décalées d'un numéro. |
+
 ### v1.1 (23.11)
 
 | Slide | Type | Changement |
