@@ -3,6 +3,7 @@ title: "Labo 4 — Opérations avancées SQL"
 ---
 
 - Roster : *lien publié au lancement*
+- Rendu : **Di 13.12, 23h59**
 
 ## But
 
