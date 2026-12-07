@@ -211,6 +211,230 @@ La phase IV prépare directement la phase V (réalisation de l'application). Deu
 - IA autorisée **uniquement** pour l'interface/l'architecture web (technologies libres, accès gratuit à GitHub Copilot en tant qu'étudiant).
 - IA interdite pour tout ce qui touche la base de données (requêtes SQL, connexion, triggers, vues) - cette partie doit être écrite et comprise par vous, et vous serez questionnés sur elle (phases I à IV, connexion, construction/envoi des requêtes, parcours des résultats, gestion des erreurs et des transactions).
 
+## Phase V : application de base de données {#phase-v}
+
+Rendu : avec le rendu final, **Di 17.01, 23h59**
+
+La phase V couvre la réalisation de l'application : une application web interactive, connectée à la base de données des phases précédentes, qui implémente les fonctionnalités prévues en réutilisant les requêtes, vues et triggers de la phase IV.
+
+Vous n'avez pas encore vu en cours comment écrire une API web (routes, DTOs, etc.) ni un frontend. Pour que vous puissiez vous concentrer sur la partie base de données, nous vous permettons d'utiliser l'IA pour générer la partie web, et uniquement celle-ci. Nous vous proposons de procéder en deux étapes séparées, avec une frontière claire entre ce qui est généré par l'IA et ce que vous écrivez vous-même :
+
+1. [Étape 1 : scaffold généré par IA, sans persistance](#phase5-etape1) : l'IA génère le frontend et l'API, avec des données en mémoire ;
+2. [Étape 2 : connexion manuelle à la base de données](#phase5-etape2) : vous remplacez ces données par de vraies requêtes SQL, écrites à la main.
+
+### Ce que vous devez rendre
+
+- Votre dépôt Git, avec le code généré par l'IA dans des commits séparés et marqués (voir [Séparer le code généré par l'IA dans les commits](#phase5-annexe-commits)).
+- Un fichier (p.ex. `IA.md`) qui documente votre utilisation de l'IA : outils utilisés, prompts, et ce qui a été généré par l'IA ou écrit par vous.
+- Un `README.md` qui explique comment lancer la base de données et l'application.
+
+### Utilisation de l'IA
+
+::: {.callout-important}
+L'usage de l'IA est **interdit** pour tout ce qui touche à la base de données : connexion, écriture et construction des requêtes SQL, vues, triggers, transactions et gestion des erreurs de la base de données. Cette partie doit être écrite par vous.
+
+Seule exception : le script d'insertion des données initiales (seed data) peut être généré par l'IA.
+:::
+
+L'IA est autorisée pour l'interface et l'architecture web (pages, routes, DTOs), ainsi que pour les données initiales. Le code qu'elle génère doit être dans son propre commit, marqué comme tel (voir [Séparer le code généré par l'IA dans les commits](#phase5-annexe-commits)).
+
+::: {.callout-note}
+Si vous êtes motivés et que vous souhaitez prendre en main vous-mêmes le développement de la partie web, vous n'êtes pas obligés d'utiliser l'IA. Prenez cependant en compte que cela vous prendra du temps.
+:::
+
+### Ce que vous devez maîtriser
+
+Vous devez maîtriser, et on vous posera des questions sur :
+
+- les phases I à IV ;
+- la connexion à la base de données ;
+- la construction des requêtes et leur envoi à la base de données ;
+- la récupération et le parcours des résultats ;
+- la gestion des erreurs de la base de données ;
+- la gestion des transactions.
+
+### Stack technologique
+
+Nous vous recommandons :
+
+- pour le backend : Java + Javalin ;
+- pour le frontend : générer directement le HTML côté serveur (avec le moteur de templates Thymeleaf).
+
+D'autres possibilités (avec peu de support des assistants) :
+
+- PHP (à la fois backend et frontend)
+- Frontend avec HTMX, React ou VueJS
+- Backend NodeJs + Express ou Python + Flask
+- ...
+
+**Il n'est pas permis d'utiliser d'ORM.** Évitez donc les frameworks qui embarquent un ORM par défaut (Laravel+Eloquent, Next.js+Prisma, Django, Spring Boot+JPA/Hibernate). Si vous les utilisez quand même, demandez explicitement à l'IA de ne pas s'en servir pour l'accès aux données.
+
+### Étape 1 : scaffold généré par IA, sans persistance {#phase5-etape1}
+
+Demandez à un assistant IA de générer le frontend et l'API (routes/endpoints, DTOs), sans aucune forme de persistance (pas de base de données, pas d'ORM, mais aussi pas de fichier écrit sur disque ou autre mécanisme qui simulerait une petite base de données) : les données doivent être de simples objets en mémoire, le temps de cette étape.
+
+Donnez à l'assistant IA :
+
+- votre schéma relationnel (p.ex. le contenu de `db/schema.sql`), pour que les données en mémoire et les futures requêtes restent cohérentes avec vos vraies tables ;
+- vos esquisses et leur descriptions de la phase IV ;
+- la stack technologique que vous souhaitez utiliser, en indiquant à la fois le backend et le frontend.
+
+Un exemple de prompt est donné en [Exemple de prompt pour l'étape 1](#phase5-annexe-prompt).
+
+::: {.callout-note}
+- Assurez-vous d'avoir des descriptions de fonctionnalités bien précises et claires.
+- Demandez à l'IA de générer une UI simple, sinon elle peut rapidement ajouter des détails qui vont complexifier le code.
+- Demandez à l'IA de vérifier que les objets en mémoire sont compatibles avec votre schéma.
+:::
+
+Committez ce scaffold tel quel, avant toute modification manuelle (voir [Séparer le code généré par l'IA dans les commits](#phase5-annexe-commits)).
+
+### Étape 2 : connexion manuelle à la base de données {#phase5-etape2}
+
+Remplacez ensuite, un endpoint à la fois, les données en mémoire par de vraies requêtes SQL écrites à la main, via le driver natif de votre stack (pas d'ORM, pas de query builder) :
+
+- réutilisez les vues, triggers et requêtes de la phase IV plutôt que de les réécrire ;
+- isolez cet accès aux données dans un seul endroit par ressource (p.ex. `db/films.py`, `db/films.js`).
+
+**Exemple (Java + JDBC) : `data/FilmRepository.java`**
+
+Cet exemple reprend l'application de location de films construite sur la base de données Pagila (voir les exemples d'esquisses de la phase IV). Supposons qu'en phase IV, l'équipe ait écrit dans `db/views_triggers.sql` une vue qui indique, pour chaque exemplaire (`inventory`), s'il est actuellement loué :
+
+``` sql
+CREATE VIEW inventory_status AS
+SELECT i.inventory_id, i.film_id, i.store_id,
+       EXISTS (SELECT 1
+               FROM rental r
+               WHERE r.inventory_id = i.inventory_id
+                 AND r.return_date IS NULL) AS rented_out
+FROM inventory i;
+```
+
+**Avant (étape 1, données en mémoire générées par l'IA) :**
+
+``` java
+public class FilmRepository {
+    // InMemoryStore (généré par l'IA) contient les listes d'objets en mémoire et fournit
+    // une référence vers ces listes, partagées par tous les repositories.
+    private final List<Inventory> inventories = InMemoryStore.inventories();
+    private final List<Rental> rentals = InMemoryStore.rentals();
+
+    public int countAvailableCopies(int filmId, int storeId) {
+        return (int) inventories.stream()
+            .filter(i -> i.filmId() == filmId && i.storeId() == storeId)
+            .filter(i -> rentals.stream().noneMatch(r ->
+                r.inventoryId() == i.inventoryId() && r.returnDate() == null))
+            .count();
+    }
+}
+```
+
+**Après (étape 2, SQL écrit à la main, qui réutilise la vue `inventory_status`) :**
+
+``` java
+public class FilmRepository {
+    private final DataSource ds;
+
+    public FilmRepository(DataSource ds) { this.ds = ds; }
+
+    public int countAvailableCopies(int filmId, int storeId) throws SQLException {
+        String sql = """
+            SELECT COUNT(*)
+            FROM inventory_status
+            WHERE film_id = ? AND store_id = ? AND NOT rented_out
+            """;
+        try (Connection c = ds.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, filmId);
+            ps.setInt(2, storeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+}
+```
+
+La signature de `countAvailableCopies` ne change pas : les routes qui l'appellent restent identiques. La logique « exemplaire loué = location sans `return_date` », codée à la main en Java à l'étape 1, est maintenant fournie par la vue `inventory_status` écrite en phase IV : elle n'est pas réécrite, mais simplement réutilisée. Utilisez toujours des paramètres `?` (`PreparedStatement`) plutôt que de concaténer des chaînes, pour éviter les injections SQL.
+
+#### Transactions et gestion des erreurs
+
+- Lorsqu'une action modifie plusieurs lignes ou tables (p.ex. une location : vérifier la disponibilité, puis insérer la location et le paiement), exécutez-la dans une transaction, validée à la fin (`COMMIT`) ou annulée en cas d'erreur (`ROLLBACK`). En JDBC : `c.setAutoCommit(false)`, puis `c.commit()` ou `c.rollback()`.
+- Interceptez les erreurs renvoyées par la base de données (contrainte violée, exception levée par un trigger, base inaccessible) et affichez un message compréhensible à l'utilisateur, plutôt qu'une page d'erreur ou une trace d'exception.
+
+### Outils IA gratuits
+
+Pour générer le scaffold (étape 1) :
+
+- **Toutes stacks** : un chat IA généraliste (ChatGPT, Claude, Gemini) qui génère le code, que vous exécutez ensuite localement ; ou [Replit](https://replit.com), dont l'agent travaille dans de vrais conteneurs (Python, PHP, Java, etc.).
+- **Stacks JS/TS uniquement** (Node, React, Next.js) : [bolt.new](https://bolt.new), [v0.dev](https://v0.dev) ou [Lovable](https://lovable.dev). Ces outils ne génèrent et n'exécutent que du JS/TS. Ils ne conviennent donc pas pour Java/Javalin, Python/Flask ou PHP. Attention : avec le forfait gratuit de Lovable, vos projets sont publics.
+
+Pour itérer ensuite dans votre éditeur, quelle que soit la stack :
+
+- **GitHub Copilot (recommandé)** : gratuit pour les étudiants via [GitHub Education](https://education.github.com) (vérification du statut d'étudiant requise). Il s'intègre à VS Code, IntelliJ, etc.
+- Alternatives : Cursor (forfait gratuit « Hobby »), Google Antigravity, ou simplement le chat web de votre assistant préféré.
+
+::: {.callout-tip}
+Les forfaits gratuits ont des quotas limités qui changent souvent : vérifiez-les sur le site de chaque outil. Générez et committez le scaffold tôt plutôt que de le regénérer juste avant une échéance.
+:::
+
+### Voir les requêtes SQL réellement envoyées (utile pour la démo)
+
+Pendant le développement et la démo, il est utile de voir les requêtes SQL exactes (avec leurs paramètres) que votre application envoie à la base, indépendamment de ce qu'affiche l'interface.
+
+Ajoutez cette ligne au service de la base dans votre `docker-compose.yml` :
+
+``` yaml
+services:
+  db:
+    image: postgres:17
+    command: ["postgres", "-c", "log_statement=all"]
+```
+
+Relancez la base, puis affichez les requêtes en direct avec `docker compose logs -f db`.
+
+### Annexe : séparer le code généré par l'IA dans les commits {#phase5-annexe-commits}
+
+Committez le scaffold de l'étape 1 tel quel, avant toute modification manuelle :
+
+``` sh
+git commit -m "[IA] Scaffold (sans persistance)"
+```
+
+Il est normal de revenir à l'IA plus tard pour modifier l'interface ou l'API. Placez alors ces modifications dans des commits séparés, dont le message commence par `[IA]`, sans y mélanger de code d'accès aux données.
+
+Ces commits servent de trace : tout ce qui n'est pas marqué `[IA]` est votre propre travail, vérifiable lors de la revue de code et de la soutenance.
+
+### Annexe : exemple de prompt pour l'étape 1 {#phase5-annexe-prompt}
+
+À adapter à votre application et à votre stack :
+
+``` text
+Build a web app for [short description of your application], using
+[YOUR STACK, e.g. Java + Javalin with Thymeleaf templates].
+
+Context:
+- Relational schema: [paste or attach db/schema.sql]
+- Functional description: [paste or attach your phase I specification]
+- Wireframes: attached as images ([list of pages])
+
+Based on this, design and implement the pages and the API endpoints
+yourself; I haven't learned API/DTO design yet, so make reasonable
+choices. Keep the UI simple.
+
+Do NOT use a database, an ORM, or any form of persistence (including
+writing to files): store all data in in-memory objects hardcoded in the
+code, shaped like what the real schema would return, which is fine to
+lose on every restart.
+
+Keep frontend and backend code in separate, clearly named files/folders,
+with one function per endpoint so the data access can be swapped out
+later for real SQL queries.
+```
+
+Avec GitHub Copilot, vous pouvez référencer un fichier du projet directement dans le prompt avec `#file:db/schema.sql`.
+
 ## Livrables finaux
 
 **Dépôt**
