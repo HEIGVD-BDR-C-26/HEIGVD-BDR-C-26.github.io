@@ -383,16 +383,17 @@ Les forfaits gratuits ont des quotas limités qui changent souvent : vérifiez-l
 
 Pendant le développement et la démo, il est utile de voir les requêtes SQL exactes (avec leurs paramètres) que votre application envoie à la base, indépendamment de ce qu'affiche l'interface.
 
-Ajoutez cette ligne au service de la base dans votre `docker-compose.yml` :
+Ajoutez la ligne `command` au service `postgresql` de votre `docker-compose.yml` :
 
 ``` yaml
 services:
-  db:
-    image: postgres:17
+  postgresql:
+    image: 'postgres:18'
     command: ["postgres", "-c", "log_statement=all"]
+    # ... (environment, ports, configs inchangés)
 ```
 
-Relancez la base, puis affichez les requêtes en direct avec `docker compose logs -f db`.
+Relancez la base avec `docker compose up -d` (vos données sont conservées), puis affichez les requêtes en direct avec `docker compose logs -f postgresql`.
 
 ### Annexe : séparer le code généré par l'IA dans les commits {#phase5-annexe-commits}
 
