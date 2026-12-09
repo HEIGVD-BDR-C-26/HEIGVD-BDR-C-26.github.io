@@ -8,3 +8,4 @@ title: "Exercices"
 | 4 | Passage EA vers relationnel (ex. I à III) | [Série B]({{< var files-url >}}/exercices/04-passage-serie-B.pdf) | [Corrigé]({{< var files-url >}}/exercices/04-passage-corrige.pdf) |
 | 5 | Algèbre relationnelle (ex. 1 à 11) | [Série C]({{< var files-url >}}/exercices/05-algebre-serie-C.pdf) | [Corrigé]({{< var files-url >}}/exercices/05-algebre-corrige.pdf) |
 | 6 | SQL avancé : CTE, requêtes récursives et fenêtrage (ex. 1 à 10) | [Série E]({{< var files-url >}}/exercices/06-sql-avance-serie-E.pdf) | [Corrigé]({{< var files-url >}}/exercices/06-sql-avance-corrige.pdf) |
+| 7 | Dépendances fonctionnelles et normalisation (ex. 1 à 11) | [Série F]({{< var files-url >}}/exercices/07-normalisation-serie-F.pdf) | |
