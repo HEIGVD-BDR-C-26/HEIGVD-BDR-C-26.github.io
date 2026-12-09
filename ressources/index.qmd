@@ -2,6 +2,14 @@
 title: "Ressources"
 ---
 
+# Travail écrit 1 (2026)
+
+Le corrigé du travail écrit du 9 novembre 2026 : [PDF]({{< var files-url >}}/evaluations/TE1-2026-corrige.pdf)
+
+# Annexe SQL
+
+Un aide-mémoire de la syntaxe SQL de PostgreSQL, sur deux pages : [PDF]({{< var files-url >}}/evaluations/BDR2026-AnnexeSQL.pdf)
+
 # Anciennes évaluations
 
 Les travaux écrits des années précédentes, pour vous entraîner. Chaque test
